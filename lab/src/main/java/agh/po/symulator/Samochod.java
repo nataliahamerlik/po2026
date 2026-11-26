@@ -1,6 +1,8 @@
 package agh.po.symulator;
 
 public class Samochod {
+    private static final double A = 0.02; // stała ze wzoru V = A * obroty * przełożenie
+
     private boolean stanWlaczenia;
     private String nrRejest;
     private String model;
@@ -32,8 +34,12 @@ public class Samochod {
     }
 
     public void jedzDo(Pozycja cel) {
-        if (stanWlaczenia) {
-            this.aktualnaPozycja = cel;
+        if (!stanWlaczenia || cel == null || getAktPredkosc() <= 0) {
+            return;
+        }
+        double dt = 0.1; // 100 ms = 0.1 s
+        while (aktualnaPozycja.getX() != cel.getX() || aktualnaPozycja.getY() != cel.getY()) {
+            aktualnaPozycja.przemiesc(dt, getAktPredkosc(), cel);
         }
     }
 
@@ -42,7 +48,7 @@ public class Samochod {
     }
 
     public double getAktPredkosc() {
-        double predkosc = silnik.getObroty() * skrzynia.getAktPrzelozenie();
+        double predkosc = A * silnik.getObroty() * skrzynia.getAktPrzelozenie();
         return Math.min(predkosc, predkoscMax);
     }
 
@@ -65,7 +71,7 @@ public class Samochod {
         System.out.println("Skrzynia: " + skrzynia.getNazwa() + " | bieg: " + skrzynia.getAktBieg()
                 + " | przełożenie: " + skrzynia.getAktPrzelozenie());
         System.out.println("Sprzęgło wciśnięte: " + skrzynia.getSprzeglo().isStanSprzegla());
-        System.out.println("Prędkość: " + getAktPredkosc() + " km/h | Waga podzespołów: " + getWaga() + " kg");
+        System.out.println("Prędkość: " + getAktPredkosc() + " | Waga: " + getWaga());
         System.out.println("Pozycja: " + aktualnaPozycja.getPozycja());
         System.out.println();
     }

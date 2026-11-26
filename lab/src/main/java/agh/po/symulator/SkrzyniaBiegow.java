@@ -16,6 +16,9 @@ public class SkrzyniaBiegow extends Komponent {
     }
 
     public void zwiekszBieg() {
+        if (!sprzeglo.isStanSprzegla()) {
+            throw new IllegalStateException("Wciśnij sprzęgło!");
+        }
         if (aktualnyBieg < iloscBiegow) {
             aktualnyBieg++;
             aktualizujPrzelozenie();
@@ -23,6 +26,9 @@ public class SkrzyniaBiegow extends Komponent {
     }
 
     public void zmniejszBieg() {
+        if (!sprzeglo.isStanSprzegla()) {
+            throw new IllegalStateException("Wciśnij sprzęgło!");
+        }
         if (aktualnyBieg > 0) {
             aktualnyBieg--;
             aktualizujPrzelozenie();
@@ -35,8 +41,7 @@ public class SkrzyniaBiegow extends Komponent {
     }
 
     private void aktualizujPrzelozenie() {
-        // Proste przełożenie zależne od biegu (np. bieg 1 -> 0.01, bieg 2 -> 0.02)
-        this.aktualnePrzelozenie = aktualnyBieg * 0.01;
+        this.aktualnePrzelozenie = aktualnyBieg * 0.5;
     }
 
     public int getAktBieg() {
