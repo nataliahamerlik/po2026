@@ -75,4 +75,20 @@ public class Samochod {
         System.out.println("Pozycja: " + aktualnaPozycja.getPozycja());
         System.out.println();
     }
+    public String getModel() {
+        return model;
+    }
+
+    public String getNrRejest() {
+        return nrRejest;
+    }
+
+    public boolean isStanWlaczenia() {
+        return stanWlaczenia;
+    }
+
+    @Override
+    public String toString() {
+        return model + " (" + nrRejest + ")";
+    }
 }
