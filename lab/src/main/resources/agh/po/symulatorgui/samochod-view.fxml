@@ -52,6 +52,8 @@
 
                                     <Label text="Stan:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
                                     <TextField fx:id="stanSamochoduTextField" editable="false" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                                    <Label text="Prędkość max:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                                    <TextField fx:id="predkoscMaxTextField" editable="false" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
                                 </GridPane>
                                 <HBox spacing="8.0">
                                     <Button fx:id="wlaczButton" text="Włącz" onAction="#onWlaczButton" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
@@ -110,6 +112,8 @@
 
                                     <Label text="Obroty:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
                                     <TextField fx:id="obrotyTextField" editable="false" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                                    <Label text="Max obroty:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                                    <TextField fx:id="maxObrotyTextField" editable="false" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
                                 </GridPane>
                                 <HBox spacing="8.0">
                                     <Button fx:id="dodajGazuButton" text="Dodaj gazu" onAction="#onDodajGazuButton" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
@@ -162,7 +166,7 @@
                 </padding>
                 <Label text="Samochód:"/>
                 <ComboBox fx:id="carComboBox" prefWidth="160.0"/>
-                <Button fx:id="dodajNowyButton" text="Dodaj nowy"/>
+                <Button fx:id="dodajNowyButton" text="Dodaj nowy" onAction="#onAddCarButton"/>
                 <Button fx:id="usunButton" text="Usuń" onAction="#onUsunButton"/>
 
                 <Label text="Cel X:"/>
@@ -172,11 +176,11 @@
                 <Button fx:id="jedzDoCeluButton" text="Jedź do celu" onAction="#onJedzDoCeluButton"/>
             </HBox>
             <!-- Obszar mapy rozciągający się na całe wolne miejsce -->
-            <Pane fx:id="mapaPane" VBox.vgrow="ALWAYS" style="-fx-background-color: lightgreen;">
+            <Pane fx:id="mapaPane" VBox.vgrow="ALWAYS" style="-fx-background-color: linear-gradient(to bottom right, #fbcfe8, #ddd6fe);">
                 <children>
                     <Label text="Mapa" layoutX="12.0" layoutY="10.0" style="-fx-font-weight: bold;"/>
 
-                    <VBox fx:id="carVBox" alignment="CENTER" spacing="2.0" layoutX="40.0" layoutY="50.0">
+                    <VBox fx:id="carVBox" alignment="CENTER" spacing="2.0" layoutX="0.0" layoutY="0.0">
                         <ImageView fx:id="carImageView" fitWidth="40.0" fitHeight="28.0" preserveRatio="true">
                             <image>
                                 <Image url="@/images/car.png"/>
